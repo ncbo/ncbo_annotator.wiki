@@ -5,8 +5,20 @@ With `mgrep` supporting a 64 bit key space we can just hash the label value to c
 ##Dictionary
 ###First pass
 
+Iterate over every last submission to generate the dictionary file. Class pagination should be used to be able to traverse all classes even in large ontologies. Some approximation of ruby code: 
+
 ```ruby
-a
+Ontology.all.each do |ont|
+    #skip if summary only
+    last = ont.last_submission
+    begin
+        class_page = Class.page submission: last, page: page, size: size
+        class_page.each do |cls|
+            generate_annotator_entry(cls)
+        end
+        page = class_page.next_page
+    end while !page.nil?
+end
 ```
 
 ###Incremental updates
