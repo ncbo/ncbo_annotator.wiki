@@ -2,13 +2,14 @@
 
 With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate its ID. This facilitates the process since we do not need to keep memory of an incremental value.
 
-##Initial building the dictionary
+##Dictionary
+###First pass
 
 ```ruby
 a
 ```
 
-## Incremental update of the dictionary
+###Incremental updates
 
 ```
 a
