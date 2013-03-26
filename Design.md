@@ -1,4 +1,7 @@
 
+##Label IDs
+
+With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate its ID. This facilitates the process since we do not need to keep memory of an incremental value.
 
 ## Triple Store Data
 
