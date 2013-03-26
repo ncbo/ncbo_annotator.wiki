@@ -2,6 +2,17 @@
 
 With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate its ID. This facilitates the process since we do not need to keep memory of an incremental value.
 
+##Initial building the dictionary
+
+```ruby
+
+```
+
+## Incremental update of the dictionary
+
+
+
+
 ## Triple Store Data for the annotator
 
 The triple store uses a hierarchy of properties to differentiate between annotations on alt. labels, pref. labels or both:
