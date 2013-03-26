@@ -5,12 +5,14 @@ With `mgrep` supporting a 64 bit key space we can just hash the label value to c
 ##Initial building the dictionary
 
 ```ruby
-
+a
 ```
 
 ## Incremental update of the dictionary
 
-
+```
+a
+```
 
 
 ## Triple Store Data for the annotator
