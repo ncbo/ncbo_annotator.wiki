@@ -24,11 +24,23 @@ end
 The call `generate_annotator_entry` should record the mapping between labels (alt/pref) and their hashes. The following data structure would cover the requirements:
 
 ```
-   { 9876543210 => [ (term1,syn), (term2,alt)  ] }
+   { 9876543210 => { term1 => (syn,ACR1) , { term2 => (alt,ACR2)) }
 ```
 
-This is a hash where the keys are the hash IDs and the values are arrays of tuples `(termID, syn/alt)`.
+This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Redis seems like a suitable backend for this. To record the data one can run the following operation:
 
+```
+HMSET 987654321 term1 "(syn,acr1)" term2 "(alt,acr2)"
+```
+
+For retrieval:
+
+```
+HKEYS 987654321 #term1, term2: for when the request does not filter on type of label or ontology. 
+```
+```
+HGETALL 987654321 #returns the complete hash. It can be use to filter on type of label and/or ontology.
+```
 ###Incremental updates
 
 ```
