@@ -21,6 +21,14 @@ Ontology.all.each do |ont|
 end
 ```
 
+The call `generate_annotator_entry` should record the mapping between labels (alt/pref) and their hashes. The following data structure would cover the requirements:
+
+```
+   { 9876543210 => [ (term1,syn), (term2,alt)  ] }
+```
+
+This is a hash where the keys are the hash IDs and the values are arrays of tuples `(termID, syn/alt)`.
+
 ###Incremental updates
 
 ```
@@ -37,7 +45,7 @@ ann:pref rdfs:subPropertyOf ann:label .
 ann:alt rdfs:subPropertyOf ann:label .
 ```
 
-Per label we save the following mappings:
+Per label we save the following links between the hashes and the term IRIs:
 
 ```
 ann_hash:654321 ann:pref <term/uri/1> .
