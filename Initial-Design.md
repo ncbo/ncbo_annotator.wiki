@@ -47,7 +47,7 @@ Redis seems like a suitable backend for this. We can have two tables:
 
 To record the data in the redis cache one can run the following operations:
 
-```redis
+```
 SET   987654321 "melanoma"
 HMSET 987654321 term1 "syn,acr1" term2 "alt,acr2"
 ```
@@ -78,12 +78,14 @@ Some [more tricks here](http://mrdanadams.com/2012/pipeline-redis-commands-ruby/
 
 ### MGREP Dictionary
 
-It would be built out the redis server. Traverse all keys and append a line into dictionary file:
+It would be built out of the redis server. We can traverse all keys and append a line into dictionary file:
 ```
 987654321 "melanoma"
 ...
 000000000 "label 0"
 ```
+
+Note: redis allows to traverse all keys with the command `KEYS *`
  
 ###Incremental updates
 
