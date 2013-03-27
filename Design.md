@@ -24,13 +24,13 @@ end
 The call `generate_annotator_entry` should record the mapping between labels (alt/pref) and their hashes. The following data structure would cover the requirements:
 
 ```
-   { 9876543210 => { term1 => (syn,ACR1) , { term2 => (alt,ACR2)) }
+   { 9876543210 => { term1 => "syn,ACR1" , term2 => "alt,ACR2" }
 ```
 
-This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Redis seems like a suitable backend for this. To record the data one can run the following operation:
+This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Just a simple comma separated string would be a good approach to optimize performance--no JSON here. Redis seems like a suitable backend for this. To record the data one can run the following operation:
 
 ```
-HMSET 987654321 term1 "(syn,acr1)" term2 "(alt,acr2)"
+HMSET 987654321 term1 "syn,acr1" term2 "alt,acr2"
 ```
 
 For retrieval:
@@ -55,7 +55,7 @@ end
 
 In this way the client will only send one command to the redis server.
 
-
+Some [more tricks here](http://mrdanadams.com/2012/pipeline-redis-commands-ruby/)
  
 ###Incremental updates
 
