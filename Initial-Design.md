@@ -1,3 +1,9 @@
+##Approach
+
+The new approach is to use the triple store as backend to build a persistent cache with all the terms. The annotation would run from this cache entirely, not querying the triple store, unless the the annotations is expanded with mappings and/or parents.
+
+The cache of terms would get rebuilt daily and we expect this process to be reasonable faster the current one. 
+
 ##Label IDs
 
 With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate its ID. This facilitates the process since we do not need to keep memory of an incremental value.
