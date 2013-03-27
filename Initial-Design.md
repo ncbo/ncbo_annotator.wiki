@@ -86,21 +86,23 @@ Every time me parse an ontology we can update the redis server with the new labe
 Deleting old terms becomes more complicated. If generating the redis cache from the triple store is fast enough we can just repopulated entirely the redis server data once a week. 
 
 
-## Triple Store Data for the annotator
+## Triple Store Data for the annotator - mappings and parents
 
-The triple store uses a hierarchy of properties to differentiate between annotations on alt. labels, pref. labels or both:
+The initial annotation done by `mgrep` would be translated into term IRIs using the data in the redis cache. That process would also filter out alt labels if only pref label annotations are requested; and ontologies that are not part of that targeted set--if not empty.
 
-```
-ann:pref rdfs:subPropertyOf ann:label .
-ann:alt rdfs:subPropertyOf ann:label .
-```
-
-Per label we save the following links between the hashes and the term IRIs:
+The most optimal query to up n-steps is to iteratively run the following SPARQL query:
 
 ```
-ann_hash:654321 ann:pref <term/uri/1> .
-ann_hash:123456 ann:alt <term/uri/1> .
+SELECT DISTINCT ?sub ?super ?graph WHERE {
+GRAPH ?graph {
+    ?sub rdfs:subClassOf ?super .
+}
+FILTER (isURI(?super))
+FILTER ( $sub_filter )
+}
 ```
 
-* `654321` is the string hash for the pref. label value on term 1. 
-* `123456` is the string hash for the alt. label value on term 1. 
+Where `$sub_filter` is an OR filter for the initial set of annotated IRIs. 
+
+If the request wants to traverse the trees all the way to the roots it is better to just enable reasoning.
+ 
