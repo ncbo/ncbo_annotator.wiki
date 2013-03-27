@@ -27,9 +27,22 @@ The call `generate_annotator_entry` should record the mapping between labels (al
    { 9876543210 => { term1 => "syn,ACR1" , term2 => "alt,ACR2" }
 ```
 
-This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Just a simple comma separated string would be a good approach to optimize performance--no JSON here. Redis seems like a suitable backend for this. To record the data one can run the following operation:
+This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Just a simple comma separated string would be a good approach to optimize performance--no JSON here. For `mgrep` we need another hash that maps the label with hash number:
 
 ```
+   9876543210 => "melanoma"
+```
+
+
+Redis seems like a suitable backend for this. We can have two tables:
+
+1. IdMappingTable: one for the ID to label mapping and another for ID/
+2. IdHashTable: 
+
+To record the data one can run the following operation:
+
+```
+SET   987654321 "melanoma"
 HMSET 987654321 term1 "syn,acr1" term2 "alt,acr2"
 ```
 
@@ -56,6 +69,13 @@ end
 In this way the client will only send one command to the redis server.
 
 Some [more tricks here](http://mrdanadams.com/2012/pipeline-redis-commands-ruby/)
+
+### MGREP Dictionary
+
+It would be built out the redis server. Traverse all keys and append a line into dictionary file:
+```
+987654321 "melanoma"
+```
  
 ###Incremental updates
 
