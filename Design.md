@@ -41,6 +41,22 @@ HKEYS 987654321 #term1, term2: for when the request does not filter on type of l
 ```
 HGETALL 987654321 #returns the complete hash. It can be use to filter on type of label and/or ontology.
 ```
+
+`mgrep` often annotates hundreds of terms so we must batch these look-ups. The redis protocol allows [pipelining](http://redis.io/topics/pipelining). The ruby client supports this protocol:
+
+```
+redis.pipelined do
+  redis.hgetall "987654321"
+  redis.hgetall "999999999"
+  #(...)
+  redis.hgetall "000000000"
+end
+```
+
+In this way the client will only send one command to the redis server.
+
+
+ 
 ###Incremental updates
 
 ```
