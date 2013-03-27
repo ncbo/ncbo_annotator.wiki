@@ -45,9 +45,9 @@ Redis seems like a suitable backend for this. We can have two tables:
 1. IdMappingTable: `9876543210 => "melanoma"`
 2. IdHashTable: `9876543210 => { term1 => "syn,ACR1" , term2 => "pref,ACR2" }`
 
-To record the data one can run the following operation:
+To record the data in the redis cache one can run the following operations:
 
-```
+```redis
 SET   987654321 "melanoma"
 HMSET 987654321 term1 "syn,acr1" term2 "alt,acr2"
 ```
