@@ -96,6 +96,8 @@ Deleting old terms becomes more complicated. If generating the redis cache from 
 
 ## Triple Store Data for the annotator - mappings and parents
 
+The annotation without the triple covers the predominant usage for the annotator. The mapping/parents annotation expansion can be addressed as a final step of the implementation. 
+
 The initial annotation done by `mgrep` would be translated into term IRIs using the data in the redis cache. That process would also filter out alt labels if only pref label annotations are requested; and ontologies that are not part of that targeted set--if not empty.
 
 The most optimal query to up n-steps is to iteratively run the following SPARQL query:
