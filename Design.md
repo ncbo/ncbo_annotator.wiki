@@ -75,13 +75,15 @@ Some [more tricks here](http://mrdanadams.com/2012/pipeline-redis-commands-ruby/
 It would be built out the redis server. Traverse all keys and append a line into dictionary file:
 ```
 987654321 "melanoma"
+...
+000000000 "label 0"
 ```
  
 ###Incremental updates
 
-```
-a
-```
+Every time me parse an ontology we can update the redis server with the new labels. Once every day we can regenerate the `mgrep` dictionary and restart the `mgrep` servers.
+
+Deleting old terms becomes more complicated. If generating the redis cache from the triple store is fast enough we can just repopulated entirely the redis server data once a week. 
 
 
 ## Triple Store Data for the annotator
