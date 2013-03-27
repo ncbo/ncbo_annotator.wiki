@@ -1,17 +1,17 @@
 ##Approach
 
-The new approach is to use the triple store as backend to build a persistent cache with all the terms. The annotation would run from this cache entirely, not querying the triple store, unless the the annotations is expanded with mappings and/or parents.
+The new approach is to use the triple store as a backend to build a persistent cache with all the term information that the annotator needs--except parents and mappings. The annotation would run from this cache entirely, not querying the triple store, unless the annotations is expanded with mappings and/or parents. When the annotation needs to use mappings and/or parent then there will be SPARQL queries executed against the triple store.
 
 The cache of terms would get rebuilt daily and we expect this process to be reasonable faster the current one. 
 
 ##Label IDs
 
-With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate its ID. This facilitates the process since we do not need to keep memory of an incremental value.
+With `mgrep` supporting a 64 bit key space we can just hash the label value to calculate the string IDs. This facilitates the process since we do not need to keep memory of an incremental value.
 
 ##Dictionary
 ###First pass
 
-Iterate over every last submission to generate the dictionary file. Class pagination should be used to be able to traverse all classes even in large ontologies. Some approximation of ruby code: 
+Iterate over every last submission to generate the dictionary file. Class pagination should be used to traverse all classes. Some approximation of the ruby code to do this:
 
 ```ruby
 Ontology.all.each do |ont|
@@ -27,13 +27,13 @@ Ontology.all.each do |ont|
 end
 ```
 
-The call `generate_annotator_entry` should record the mapping between labels (alt/pref) and their hashes. The following data structure would cover the requirements:
+The call `generate_annotator_entry` should record the mapping between labels (pref/syn) and their hashes. Something like the following data structure is an approximation of that:
 
 ```
-   { 9876543210 => { term1 => "syn,ACR1" , term2 => "alt,ACR2" }
+  9876543210 => { term1 => "syn,ACR1" , term2 => "pref,ACR2" }
 ```
 
-This is a hash where the keys are the hash IDs and the value is another hash where the keys are term IDs and the value is a syn/alt flag and the ontology acronym. Just a simple comma separated string would be a good approach to optimize performance--no JSON here. For `mgrep` we need another hash that maps the label with hash number:
+This is a hash where the keys are the string IDs and the values are another hash where the keys are term IDs and the values are a pref/syn flag and the ontology acronym. Just a simple comma separated string would be a good approach to optimize performance--no JSON here. For `mgrep` we need another hash that maps the label with hash number:
 
 ```
    9876543210 => "melanoma"
@@ -42,8 +42,8 @@ This is a hash where the keys are the hash IDs and the value is another hash whe
 
 Redis seems like a suitable backend for this. We can have two tables:
 
-1. IdMappingTable: one for the ID to label mapping and another for ID/
-2. IdHashTable: 
+1. IdMappingTable: `9876543210 => "melanoma"`
+2. IdHashTable: `9876543210 => { term1 => "syn,ACR1" , term2 => "pref,ACR2" }`
 
 To record the data one can run the following operation:
 
