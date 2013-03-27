@@ -78,7 +78,7 @@ Some [more tricks here](http://mrdanadams.com/2012/pipeline-redis-commands-ruby/
 
 ### MGREP Dictionary
 
-It would be built out of the redis server. We can traverse all keys and append a line into dictionary file:
+It would be built out of the redis server. We can traverse all keys and append a line into the dictionary file:
 ```
 987654321 "melanoma"
 ...
