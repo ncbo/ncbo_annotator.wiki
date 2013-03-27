@@ -102,7 +102,7 @@ FILTER ( $sub_filter )
 }
 ```
 
-Where `$sub_filter` is an OR filter for the initial set of annotated IRIs. 
+Where `$sub_filter` is an OR filter for the initial set of annotated IRIs. Iteratively we replace `$sub_filter` n times the values bound in `?super` in the previous query. 
 
 If the request wants to traverse the trees all the way to the roots it is better to just enable reasoning.
  
