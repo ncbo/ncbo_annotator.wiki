@@ -1,0 +1,1 @@
+Below is a set of guidelines on how to implement your own concept recognizer module within NCBO Annotator.
