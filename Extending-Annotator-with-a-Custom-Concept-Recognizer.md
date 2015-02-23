@@ -10,6 +10,12 @@ In `/recognizers` folder, you'll see the currently implemented concept recognize
 
 `def annotate_direct(text, options={})`
 
+This method must return a Hash of the following format: 
+
+	allAnnotations = {
+		concept_resource_id => ontology_resource_id
+	}
+
 Take a look at `ncbo_annotator/lib/ncbo_annotator/recognizers/mallet.rb` for a sample code. Mallet is a recognizer that we implemented as an alternative to Mgrep.
 
 https://github.com/ncbo/ncbo_annotator/blob/master/lib/ncbo_annotator/recognizers/mallet.rb
@@ -49,3 +55,6 @@ See sample here:
 
 https://github.com/ncbo/ontologies_api/blob/master/config/environments/config.rb.sample
 
+## Test your custom recognizer
+
+Go to http://localhost:9393/annotator?text=my sample text that contains concepts&recognizer=dataone and make sure you get back results consistent with your custom recognizer's output.
