@@ -57,4 +57,8 @@ https://github.com/ncbo/ontologies_api/blob/master/config/environments/config.rb
 
 ## Test your custom recognizer
 
-Go to http://localhost:9393/annotator?text=my sample text that contains concepts&recognizer=dataone and make sure you get back results consistent with your custom recognizer's output.
+Go to:
+
+[http://localhost:9393/annotator?text=my%20sample%20text%20that%20contains%20concepts&recognizer=dataone](http://localhost:9393/annotator?text=my%20sample%20text%20that%20contains%20concepts&recognizer=dataone)
+
+and make sure you get back results consistent with your custom recognizer's output.
