@@ -6,7 +6,7 @@ Take a look at the lib directory of ncbo_annotator project in Github:
 
 https://github.com/ncbo/ncbo_annotator/tree/master/lib/ncbo_annotator
 
-In `/recognizers` folder, you'll see the currently implemented concept recognizers. You will need to create a new file there, dataone.rb (or any other name you choose). In that Ruby file, you'll need to implement a method:
+In `/recognizers` folder, you'll see the currently implemented concept recognizers. You will need to create a new file there, `dataone.rb` (or any other name you choose). In that Ruby file, you'll need to implement a method:
 
 `def annotate_direct(text, options={})`
 
